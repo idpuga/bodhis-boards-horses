@@ -1,10 +1,42 @@
-let language='en',filter='all',expanded=false,placefilter='all';
-const locale=document.querySelector('#locale'), nav=document.querySelector('#nav'), menu=document.querySelector('#menu');
-function updateBoards(){let items=[...document.querySelectorAll('.board')], matching=items.filter(b=>filter==='all'||b.dataset.size===filter);items.forEach(b=>b.hidden=!matching.includes(b)||(!expanded&&filter==='all'&&Number(b.dataset.index)>=8));document.querySelector('#board-count').textContent=matching.length+(language==='en'?' boards':' tablas');document.querySelector('#more-boards').hidden=filter!=='all'||expanded;document.querySelector('#more-boards').style.display=filter!=='all'||expanded?'none':'flex';}
-function updatePlaces(){document.querySelectorAll('.place').forEach(p=>p.hidden=placefilter!=='all'&&p.dataset.category!==placefilter);}
-locale.addEventListener('click',()=>{language=language==='en'?'es':'en';document.documentElement.lang=language;document.querySelectorAll('[data-en][data-es]').forEach(e=>e.textContent=e.dataset[language]);locale.textContent=language==='en'?'ES':'EN';locale.setAttribute('aria-label',language==='en'?'Cambiar idioma a español':'Switch to English');const frame=document.querySelector('#surf-hour-forecast');const url=new URL(frame.src);url.searchParams.set('lang',language);frame.src=url.href;frame.title=language==='en'?'El Boom surf forecast — Surf Hour':'Pronóstico de surf de El Boom — Surf Hour';updateBoards();});
-menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
-function buttons(attr,fn){document.querySelectorAll('['+attr+']').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('['+attr+']').forEach(n=>{n.classList.toggle('active',n===b);n.setAttribute('aria-pressed',String(n===b));});fn(b.getAttribute(attr));}));}
-buttons('data-board-filter',value=>{filter=value;expanded=false;updateBoards()});buttons('data-place-filter',value=>{placefilter=value;updatePlaces()});
-document.querySelector('#more-boards').addEventListener('click',()=>{expanded=true;updateBoards()});updateBoards();updatePlaces();
+'use strict';
+const language = document.documentElement.lang === 'es' ? 'es' : 'en';
+const nav = document.querySelector('#nav'), menu = document.querySelector('#menu');
+if (nav && menu) {
+  menu.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    menu.setAttribute('aria-expanded', String(open));
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false');
+  }));
+}
+function filters(attr, fn) {
+  document.querySelectorAll('['+attr+']').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('['+attr+']').forEach(n => {
+      n.classList.toggle('active', n === b);
+      n.setAttribute('aria-pressed', String(n === b));
+    });
+    fn(b.getAttribute(attr));
+  }));
+}
+const boards = [...document.querySelectorAll('.board')];
+if (boards.length && document.querySelector('#board-count')) {
+  let filter='all', expanded=false;
+  const more=document.querySelector('#more-boards');
+  function updateBoards() {
+    const matches = boards.filter(b => filter === 'all' || b.dataset.size === filter);
+    boards.forEach((b) => b.hidden = !matches.includes(b) || (!expanded && filter === 'all' && Number(b.dataset.index)>=8));
+    document.querySelector('#board-count').textContent = matches.length + (language==='en'?' boards':' tablas');
+    if(more) more.hidden = filter !== 'all' || expanded || matches.length <= 8;
+  }
+  filters('data-board-filter', value => {filter=value; expanded=false; updateBoards();});
+  if(more) more.addEventListener('click', () => {
+    expanded=true; updateBoards();
+    const firstNew=boards[8]?.querySelector('a');
+    firstNew?.focus({preventScroll:true}); firstNew?.scrollIntoView({block:'nearest'});
+  });
+  updateBoards();
+}
+filters('data-place-filter', value => {
+  document.querySelectorAll('.place').forEach(p => p.hidden=value!=='all' && p.dataset.category!==value);
+});

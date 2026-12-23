@@ -34,3 +34,57 @@
 @media(max-width:1200px){.nav-book{display:none}nav{gap:16px}}
 @media(max-width:900px){.merch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.menu{display:block;margin-left:auto}nav{display:none;position:absolute;top:100%;left:0;right:0;padding:22px 6%;background:var(--ink);flex-direction:column;align-items:flex-start}nav.open{display:flex}}
 @media(max-width:720px){.merch-inner{padding-top:50px;padding-bottom:50px}.merch-grid{gap:12px}.merch-info{padding:12px}.merch-photo-note{font-size:.72rem;bottom:8px}.merch-info .text-link{font-size:.85rem}}
+
+
+/* Catalogue and tour detail pages */
+[hidden]{display:none!important}
+.board .board-photo{display:block;position:relative}
+.board .board-photo img{transition:transform .25s ease}
+.board .board-photo:hover img{transform:scale(1.025)}
+.board-info h3 a:hover,.board-info h3 a:focus-visible{text-decoration:underline}
+.board-info .text-link{grid-column:1/-1}
+.detail-more{display:inline-flex;gap:6px;align-items:center;margin-top:8px;font-weight:700;color:var(--deep)}
+.detail-more:hover{text-decoration:underline}
+.breadcrumbs{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.85rem;color:var(--muted);margin-bottom:30px}
+.breadcrumbs a{text-decoration:underline}
+.detail-section{max-width:1180px;padding-top:44px}
+.detail-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.detail-photos{display:grid;gap:16px;min-width:0}
+.detail-photos figure{margin:0;min-width:0}
+.detail-photos a{display:block;border-radius:9px;overflow:hidden;background:var(--sand);border:1px solid var(--line)}
+.detail-photos img{display:block;width:100%;height:auto;object-fit:contain;transition:opacity .2s}
+.detail-photos a:hover img{opacity:.92}
+.detail-photos figcaption{font-size:.82rem;color:var(--muted);margin-top:7px}
+.detail-grid.board-detail .detail-photos img{max-height:650px}
+.detail-copy h1{font-size:clamp(3.2rem,6.2vw,6rem);line-height:.94;margin:.2em 0}
+.detail-copy .lead{font-size:1.12rem;margin:20px 0 24px;line-height:1.65}
+.detail-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
+.detail-facts div{border-top:1px solid var(--line);padding:13px 0}
+.detail-facts dt{font-weight:700;color:var(--muted);font-size:.8rem}
+.detail-facts dd{margin:7px 0 0;font-size:1.05rem}
+.detail-copy .button{margin:8px 0 18px}
+.detail-copy h2{font-size:2.1rem;margin:26px 0 12px}
+.detail-copy ul{padding-left:1.2em;line-height:1.7}
+.detail-note{font-size:.9rem;color:var(--muted)}
+.related{margin-top:55px;border-top:1px solid var(--line);padding-top:30px}
+.related h2{font-size:2.3rem;margin-bottom:20px}
+.related .boards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.horse-tour-link{position:relative;display:block;overflow:hidden;min-height:0}
+.horse-tour-link:first-child{grid-column:1/-1}
+.horse-tour-link img{width:100%;height:100%}
+.horse-tour-link:hover img{opacity:.9}
+.horse-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.horse-actions .outline{border-color:var(--aqua);color:var(--white)}
+.community-teaser{margin-top:27px;padding:24px;background:var(--sand);border:1px solid var(--line);border-radius:8px;display:flex;gap:20px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.community-teaser h3{font-size:1.3rem}
+.community-list{display:grid;gap:13px;list-style:none;padding:0;margin:27px 0}
+.community-list li{border:1px solid var(--line);border-radius:8px;padding:22px;background:var(--sand);line-height:1.6}
+.community-list a{font-weight:700;color:var(--deep);text-decoration:underline;text-underline-offset:4px}
+.community-list a:hover{color:var(--button)}
+.locale{display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:1050px){.header-inner{gap:12px} nav{gap:12px;font-size:.82rem}}
+@media(max-width:720px){.detail-grid{grid-template-columns:1fr}.detail-copy{grid-row:1}.detail-section{padding-top:30px}.related .boards{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-grid.board-detail .detail-photos img{max-height:560px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.board-photo img,.detail-photos img{transition:none}}
+nav.breadcrumbs{position:static;display:flex;flex-direction:row;background:transparent;padding:0;gap:10px;color:var(--muted);align-items:center}
+nav.breadcrumbs a:hover{color:var(--deep)}
+@media(max-width:720px){nav.breadcrumbs{position:static;display:flex;flex-direction:row;flex-wrap:wrap;padding:0}}

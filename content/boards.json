@@ -1,0 +1,443 @@
+[
+  {
+    "slug": "robert-august-9-0",
+    "name": "Robert August",
+    "size": "9′0″",
+    "category": "long",
+    "description": {
+      "en": "Classic longboard outline and a striking green-and-yellow deck. A 9-foot board is a natural option to explore for glide, relaxed lines and smaller waves; ask Bodhi about the exact model and fin setup.",
+      "es": "Longboard de perfil clásico y cubierta verde y amarilla. Una tabla de nueve pies es una opción para explorar el deslizamiento y las líneas tranquilas en olas pequeñas; consulta el modelo y las quillas."
+    },
+    "photos": [
+      {
+        "src": "assets/robert-august-9-0.webp",
+        "alt": {
+          "en": "Robert August 9′0″ surfboard with green and yellow deck",
+          "es": "Tabla Robert August de 9′0″ con cubierta verde y amarilla"
+        },
+        "width": 1200,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "slug": "torq-pintail-7-6",
+    "name": "Torq Pintail",
+    "size": "7′6″",
+    "category": "mid",
+    "description": {
+      "en": "A 7′6″ Torq with a tapered pintail and a pale blue and cream deck. The midlength format offers an alternative between shorter boards and longboards. Ask about the volume and fin setup before booking.",
+      "es": "Una Torq de 7′6″ con cola pintail afinada y cubierta azul claro y crema. El formato intermedio ofrece una alternativa entre tablas cortas y longboards. Consulta volumen y quillas antes de reservar."
+    },
+    "photos": [
+      {
+        "src": "assets/torq-pintail-7-6.webp",
+        "alt": {
+          "en": "Torq Pintail 7′6″ surfboard with pale blue and cream deck and tapered tail",
+          "es": "Tabla Torq Pintail de 7′6″ con cubierta azul claro y crema y cola afinada"
+        },
+        "width": 1200,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "slug": "south-point-8-6",
+    "name": "South Point",
+    "size": "8′6″",
+    "category": "mid",
+    "description": {
+      "en": "An 8′6″ South Point with a floral deck design and a long, rounded outline. Consider it when looking for more length without choosing a full nine-foot board.",
+      "es": "Una South Point de 8′6″ con diseño floral y perfil largo y redondeado. Considérala si buscas más longitud sin llegar a una tabla de nueve pies."
+    },
+    "photos": [
+      {
+        "src": "assets/south-point-8-6.webp",
+        "alt": {
+          "en": "South Point 8′6″ surfboard with white deck with blue floral stripes",
+          "es": "Tabla South Point de 8′6″ con cubierta blanca con franjas florales azules"
+        },
+        "width": 1200,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "slug": "torq-9-0",
+    "name": "Torq",
+    "size": "9′0″",
+    "category": "long",
+    "description": {
+      "en": "A 9′0″ Torq with a wood-look deck and green rails. Its long outline makes it a good candidate to discuss for glide and paddling comfort; exact construction and fin setup should be confirmed with Bodhi.",
+      "es": "Una Torq de 9′0″ con cubierta de aspecto madera y cantos verdes. Su perfil largo invita a consultar por deslizamiento y comodidad de remada; confirma con Bodhi la construcción y las quillas."
+    },
+    "photos": [
+      {
+        "src": "assets/torq-9-0.webp",
+        "alt": {
+          "en": "Torq 9′0″ surfboard with wood-look deck and green rails",
+          "es": "Tabla Torq de 9′0″ con cubierta de aspecto madera y cantos verdes"
+        },
+        "width": 1200,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "slug": "lost-mayhem-6-1",
+    "name": "Lost Mayhem",
+    "size": "6′1″",
+    "category": "compact",
+    "description": {
+      "en": "A compact 6′1″ option for surfers who prefer a shorter board. Ask about its volume and fin setup to match it to the swell.",
+      "es": "Una opción compacta de 6′1″ para surfistas que prefieren una tabla corta. Consulta su volumen y configuración de quillas según el oleaje."
+    },
+    "photos": [
+      {
+        "src": "assets/lost-mayhem-6-1.jpg",
+        "alt": {
+          "en": "Lost Mayhem 6′1″ surfboard at Bodhi’s Boards",
+          "es": "Tabla Lost Mayhem de 6′1″ en Bodhi’s Boards"
+        },
+        "width": 900,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "slug": "al-merrick-flyer-ii-6-8",
+    "name": "Al Merrick – The Flyer II",
+    "size": "6′8″",
+    "category": "compact",
+    "description": {
+      "en": "At 6′8″, this Flyer II is a longer alternative to the shorter boards in the quiver. Ask Bodhi about its dimensions and how it fits your surfing.",
+      "es": "Con 6′8″, esta Flyer II es una alternativa más larga a las tablas cortas del quiver. Consulta sus dimensiones y si se adapta a tu surf."
+    },
+    "photos": [
+      {
+        "src": "assets/al-merrick-flyer-ii-6-8.jpg",
+        "alt": {
+          "en": "Al Merrick – The Flyer II 6′8″ surfboard at Bodhi’s Boards",
+          "es": "Tabla Al Merrick – The Flyer II de 6′8″ en Bodhi’s Boards"
+        },
+        "width": 900,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "slug": "libtech-lost-puddle-jumper-6-2",
+    "name": "LibTech Lost Puddle Jumper",
+    "size": "6′2″",
+    "category": "compact",
+    "description": {
+      "en": "A 6′2″ Puddle Jumper from the LibTech / Lost range. Compare it with the other compact boards for your session at El Boom.",
+      "es": "Una Puddle Jumper de 6′2″ de LibTech / Lost. Compárala con las otras tablas compactas para tu sesión en El Boom."
+    },
+    "photos": [
+      {
+        "src": "assets/libtech-lost-puddle-jumper-6-2.jpg",
+        "alt": {
+          "en": "LibTech Lost Puddle Jumper 6′2″ surfboard at Bodhi’s Boards",
+          "es": "Tabla LibTech Lost Puddle Jumper de 6′2″ en Bodhi’s Boards"
+        },
+        "width": 900,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "slug": "7s-superfish-7-3",
+    "name": "7S SuperFish",
+    "size": "7′3″",
+    "category": "mid",
+    "description": {
+      "en": "A 7′3″ SuperFish for surfers looking for extra length without stepping up to a full-size longboard.",
+      "es": "Una SuperFish de 7′3″ para quienes buscan más longitud sin pasar a un longboard de tamaño completo."
+    },
+    "photos": [
+      {
+        "src": "assets/7s-superfish-7-3.jpg",
+        "alt": {
+          "en": "7S SuperFish 7′3″ surfboard at Bodhi’s Boards",
+          "es": "Tabla 7S SuperFish de 7′3″ en Bodhi’s Boards"
+        },
+        "width": 900,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "slug": "libtech-pick-up-stick-7-0",
+    "name": "LibTech Pick Up Stick",
+    "size": "7′0″",
+    "category": "mid",
+    "description": {
+      "en": "Explore the middle of the quiver with this 7′0″ Pick Up Stick. A longer board may suit surfers looking for paddle comfort and flowing lines.",
+      "es": "Explora el tamaño intermedio del quiver con esta Pick Up Stick de 7′0″. Una tabla más larga puede favorecer la remada y las líneas fluidas."
+    },
+    "photos": [
+      {
+        "src": "assets/libtech-pick-up-stick-7-0.jpg",
+        "alt": {
+          "en": "LibTech Pick Up Stick 7′0″ surfboard at Bodhi’s Boards",
+          "es": "Tabla LibTech Pick Up Stick de 7′0″ en Bodhi’s Boards"
+        },
+        "width": 900,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "slug": "al-merrick-channel-islands-7-0",
+    "name": "Al Merrick – Channel Islands",
+    "size": "7′0″",
+    "category": "mid",
+    "description": {
+      "en": "At 7′0″ this Channel Islands board bridges the gap between the compact selection and the longer rental boards.",
+      "es": "Con 7′0″, esta Channel Islands queda entre la selección compacta y las tablas de alquiler más largas."
+    },
+    "photos": [
+      {
+        "src": "assets/al-merrick-channel-islands-7-0.jpg",
+        "alt": {
+          "en": "Al Merrick – Channel Islands 7′0″ surfboard at Bodhi’s Boards",
+          "es": "Tabla Al Merrick – Channel Islands de 7′0″ en Bodhi’s Boards"
+        },
+        "width": 900,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "slug": "timbertek-greedy-beaver-6-5",
+    "name": "TimberTek Greedy Beaver",
+    "size": "6′5″",
+    "category": "compact",
+    "description": {
+      "en": "A 6′5″ Greedy Beaver. A useful option to compare with the 6′2″ and 6′8″ boards when choosing your rental.",
+      "es": "Una Greedy Beaver de 6′5″. Compárala con las tablas de 6′2″ y 6′8″ para elegir tu alquiler."
+    },
+    "photos": [
+      {
+        "src": "assets/timbertek-greedy-beaver-6-5.jpg",
+        "alt": {
+          "en": "TimberTek Greedy Beaver 6′5″ surfboard at Bodhi’s Boards",
+          "es": "Tabla TimberTek Greedy Beaver de 6′5″ en Bodhi’s Boards"
+        },
+        "width": 900,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "slug": "al-merrick-channel-islands-5-6",
+    "name": "Al Merrick Channel Islands",
+    "size": "5′6″",
+    "category": "compact",
+    "description": {
+      "en": "At 5′6″ this is one of the shortest boards in the fleet. Best to discuss your skill level and the day's conditions before choosing it.",
+      "es": "Con 5′6″, es una de las tablas más cortas del quiver. Consulta tu nivel y las condiciones del día antes de elegir."
+    },
+    "photos": [
+      {
+        "src": "assets/al-merrick-channel-islands-5-6.jpg",
+        "alt": {
+          "en": "Al Merrick Channel Islands 5′6″ surfboard at Bodhi’s Boards",
+          "es": "Tabla Al Merrick Channel Islands de 5′6″ en Bodhi’s Boards"
+        },
+        "width": 900,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "slug": "timbertek-surf-rider-6-2",
+    "name": "TimberTek Surf Rider",
+    "size": "6′2″",
+    "category": "compact",
+    "description": {
+      "en": "This 6′2″ Surf Rider is another compact choice in Bodhi's fleet. Ask about its shape, volume and availability.",
+      "es": "Esta Surf Rider de 6′2″ es otra opción compacta del quiver. Consulta su forma, volumen y disponibilidad."
+    },
+    "photos": [
+      {
+        "src": "assets/timbertek-surf-rider-6-2.jpg",
+        "alt": {
+          "en": "TimberTek Surf Rider 6′2″ surfboard at Bodhi’s Boards",
+          "es": "Tabla TimberTek Surf Rider de 6′2″ en Bodhi’s Boards"
+        },
+        "width": 900,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "slug": "sharpeye-the-skate-6-6",
+    "name": "SharpEye The Skate",
+    "size": "6′6″",
+    "category": "compact",
+    "description": {
+      "en": "A 6′6″ SharpEye The Skate. Compare this board to the other mid-six-foot options for your surf session.",
+      "es": "Una SharpEye The Skate de 6′6″. Compárala con las otras opciones de longitud similar para tu sesión."
+    },
+    "photos": [
+      {
+        "src": "assets/sharpeye-the-skate-6-6.jpg",
+        "alt": {
+          "en": "SharpEye The Skate 6′6″ surfboard at Bodhi’s Boards",
+          "es": "Tabla SharpEye The Skate de 6′6″ en Bodhi’s Boards"
+        },
+        "width": 900,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "slug": "rusty-torsion-spring-5-10",
+    "name": "Rusty Torsion Spring",
+    "size": "5′10″",
+    "category": "compact",
+    "description": {
+      "en": "A 5′10″ Rusty Torsion Spring for surfers who prefer a compact setup. Ask Bodhi whether it matches the day's waves.",
+      "es": "Una Rusty Torsion Spring de 5′10″ para quienes prefieren una tabla compacta. Consulta si se adapta a las olas del día."
+    },
+    "photos": [
+      {
+        "src": "assets/rusty-torsion-spring-5-10.jpg",
+        "alt": {
+          "en": "Rusty Torsion Spring 5′10″ surfboard at Bodhi’s Boards",
+          "es": "Tabla Rusty Torsion Spring de 5′10″ en Bodhi’s Boards"
+        },
+        "width": 900,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "slug": "hyperlite-westport-8-0",
+    "name": "Hyperlite – Westport",
+    "size": "8′0″",
+    "category": "mid",
+    "description": {
+      "en": "An 8′0″ Westport, offering extra length compared with the smaller boards. Ask Bodhi which board best matches your experience.",
+      "es": "Una Westport de 8′0″, con más longitud que las tablas pequeñas. Pregunta cuál tabla se adapta mejor a tu experiencia."
+    },
+    "photos": [
+      {
+        "src": "assets/hyperlite-westport-8-0.jpg",
+        "alt": {
+          "en": "Hyperlite – Westport 8′0″ surfboard at Bodhi’s Boards",
+          "es": "Tabla Hyperlite – Westport de 8′0″ en Bodhi’s Boards"
+        },
+        "width": 900,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "slug": "lost-quiver-killer-6-4",
+    "name": "Lost Quiver Killer",
+    "size": "6′4″",
+    "category": "compact",
+    "description": {
+      "en": "A 6′4″ Lost Quiver Killer. Consider this alongside the other six-foot options when planning your surf in Aserradores.",
+      "es": "Una Lost Quiver Killer de 6′4″. Considérala junto con las otras opciones de seis pies para surfear en Aserradores."
+    },
+    "photos": [
+      {
+        "src": "assets/lost-quiver-killer-6-4.jpg",
+        "alt": {
+          "en": "Lost Quiver Killer 6′4″ surfboard at Bodhi’s Boards",
+          "es": "Tabla Lost Quiver Killer de 6′4″ en Bodhi’s Boards"
+        },
+        "width": 900,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "slug": "hayden-shapes-future-flex-6-4",
+    "name": "Hayden Shapes Future Flex",
+    "size": "6′4″",
+    "category": "compact",
+    "description": {
+      "en": "A 6′4″ Hayden Shapes Future Flex. Compare its rental fit with the similarly sized Lost Quiver Killer.",
+      "es": "Una Hayden Shapes Future Flex de 6′4″. Compárala con la Lost Quiver Killer de tamaño similar."
+    },
+    "photos": [
+      {
+        "src": "assets/hayden-shapes-future-flex-6-4.jpg",
+        "alt": {
+          "en": "Hayden Shapes Future Flex 6′4″ surfboard at Bodhi’s Boards",
+          "es": "Tabla Hayden Shapes Future Flex de 6′4″ en Bodhi’s Boards"
+        },
+        "width": 900,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "slug": "wavestorm-classic-soft-top-yellow-8-0",
+    "name": "Wavestorm Classic Soft-Top – Yellow",
+    "size": "8′0″",
+    "category": "mid",
+    "description": {
+      "en": "The yellow 8′0″ Wavestorm features a soft-top deck. A longer soft-top is often worth considering for easier paddling and progression; ask for the right fit.",
+      "es": "La Wavestorm amarilla de 8′0″ tiene cubierta blanda. Una tabla larga de este tipo suele ser una opción para remar con facilidad y progresar; consulta cuál te conviene."
+    },
+    "photos": [
+      {
+        "src": "assets/wavestorm-classic-soft-top-yellow-8-0.jpg",
+        "alt": {
+          "en": "Wavestorm Classic Soft-Top – Yellow 8′0″ surfboard at Bodhi’s Boards",
+          "es": "Tabla Wavestorm Classic Soft-Top – Yellow de 8′0″ en Bodhi’s Boards"
+        },
+        "width": 900,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "slug": "wavestorm-classic-soft-top-blue-8-0",
+    "name": "Wavestorm Classic Soft-Top – Blue",
+    "size": "8′0″",
+    "category": "mid",
+    "description": {
+      "en": "The blue 8′0″ Wavestorm features a soft-top deck. Ask Bodhi about its suitability for your experience and local conditions.",
+      "es": "La Wavestorm azul de 8′0″ tiene cubierta blanda. Consulta si es adecuada para tu experiencia y las condiciones locales."
+    },
+    "photos": [
+      {
+        "src": "assets/wavestorm-classic-soft-top-blue-8-0.jpg",
+        "alt": {
+          "en": "Wavestorm Classic Soft-Top – Blue 8′0″ surfboard at Bodhi’s Boards",
+          "es": "Tabla Wavestorm Classic Soft-Top – Blue de 8′0″ en Bodhi’s Boards"
+        },
+        "width": 900,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "slug": "torq-tet-8-0",
+    "name": "Torq TET",
+    "size": "8′0″",
+    "category": "mid",
+    "description": {
+      "en": "An 8′0″ Torq TET is a longer option for the north coast. Compare it with the newer 9′0″ Torq and shorter 7′6″ pintail.",
+      "es": "Una Torq TET de 8′0″ es una opción larga para la costa norte. Compárala con la nueva Torq de 9′0″ y la pintail de 7′6″."
+    },
+    "photos": [
+      {
+        "src": "assets/torq-tet-8-0.jpg",
+        "alt": {
+          "en": "Torq TET 8′0″ surfboard at Bodhi’s Boards",
+          "es": "Tabla Torq TET de 8′0″ en Bodhi’s Boards"
+        },
+        "width": 900,
+        "height": 1600
+      }
+    ]
+  }
+]

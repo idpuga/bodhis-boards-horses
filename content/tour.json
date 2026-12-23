@@ -1,0 +1,40 @@
+{
+  "slug": "horseback-riding",
+  "title": {
+    "en": "Horseback riding in Aposentillo",
+    "es": "Cabalgatas en Aposentillo"
+  },
+  "description": {
+    "en": "Discover the northern Pacific coast of Nicaragua from horseback. Bodhi’s horse tours offer a different way to enjoy the area around Aposentillo and Aserradores. Ask Bodhi about the route, timing and rider experience before booking.",
+    "es": "Descubre la costa norte del Pacífico de Nicaragua a caballo. Las cabalgatas de Bodhi ofrecen una forma diferente de disfrutar los alrededores de Aposentillo y Aserradores. Consulta ruta, horario y experiencia de los jinetes antes de reservar."
+  },
+  "photos": [
+    {
+      "src": "assets/horse-tour-beach-group.jpg",
+      "alt": {
+        "en": "Group riding horses in shallow water on the north coast",
+        "es": "Grupo a caballo en aguas poco profundas de la costa norte"
+      },
+      "width": 958,
+      "height": 720
+    },
+    {
+      "src": "assets/horse-tour-shoreline.jpg",
+      "alt": {
+        "en": "Bodhi's horse riding experience in Northern Nicaragua",
+        "es": "Cabalgata de Bodhi junto a la costa norte de Nicaragua"
+      },
+      "width": 718,
+      "height": 540
+    },
+    {
+      "src": "assets/horse-tour-sunset.jpg",
+      "alt": {
+        "en": "Horses from Bodhi's local tours",
+        "es": "Caballos de las excursiones locales de Bodhi"
+      },
+      "width": 958,
+      "height": 720
+    }
+  ]
+}

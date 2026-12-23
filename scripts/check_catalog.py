@@ -1,0 +1,38 @@
+from pathlib import Path
+from lxml import html,etree
+from urllib.parse import urlsplit, unquote
+import json
+root=Path(__file__).resolve().parents[1]
+boards=json.loads((root/'content/boards.json').read_text())
+paths=[root/'index.html',*sorted(root.glob('boards/*/index.html')),root/'es/index.html',*sorted(root.glob('es/boards/*/index.html')),root/'horseback-riding/index.html',root/'es/horseback-riding/index.html',root/'community/index.html',root/'community/editor.html']
+assert len(paths)==2*len(boards)+6
+canonical={}; titles=set()
+for f in paths:
+ d=html.parse(str(f)); assert len(d.xpath('//h1'))==1, f
+ assert len(d.xpath('//meta[@name="robots"]/@content'))==1,f
+ t=d.xpath('//title/text()')[0];assert t not in titles,(f,t);titles.add(t)
+ if 'editor.html' not in str(f):
+  can=d.xpath('//link[@rel="canonical"]/@href');assert len(can)==1,f
+  canonical[can[0]]=d
+ for e in d.xpath('//*[@href or @src]'):
+  value=e.get('src') or e.get('href')
+  if not value or value.startswith('#') or urlsplit(value).scheme or value.startswith('//'):continue
+  path=unquote(urlsplit(value).path)
+  if not path:continue
+  target=(f.parent / path).resolve()
+  if target.is_dir():target=target/'index.html'
+  assert target.is_file(),(f,value,target)
+ for e in d.xpath('//script[@type="application/ld+json"]'): json.loads(e.text)
+for url,d in canonical.items():
+ for a in d.xpath('//link[@rel="alternate"]'):
+  assert a.get('href') in canonical,(url,a.get('href'))
+  if a.get('hreflang')!='x-default': assert url in canonical[a.get('href')].xpath('//link[@rel="alternate"]/@href'),(url,a.get('href'))
+ sitemap=etree.parse(str(root/'sitemap.xml'))
+assert set(sitemap.xpath('//*[local-name()="loc"]/text()'))==set(canonical)
+for lang in ['', 'es/']:
+ d=html.parse(str(root/lang/'index.html'))
+ assert len(d.xpath('//article[@class="board"]'))==len(boards)
+ assert len(d.xpath('//article[@class="board" and @data-size="long"]'))==sum(b['category']=='long' for b in boards)
+ assert len(d.xpath('//article[@class="board" and @data-size="mid"]'))==sum(b['category']=='mid' for b in boards)
+ assert len(d.xpath('//article[@class="board" and @data-size="compact"]'))==sum(b['category']=='compact' for b in boards)
+print('PASS:',len(paths),'HTML pages ('+str(len(canonical))+' canonical), all local assets/routes, metadata, reciprocal alternate URLs, sitemap, category counts.')
