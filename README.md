@@ -46,8 +46,8 @@ The illustrative embed route above was the proposed contract before the real wid
 
 
 ## T-shirt collection
-The bilingual section `#t-shirts` lists El Boom, Aposentillo, Jiquilillo, Mechapa, Padre Ramos and La Isla. Neutral shirt silhouettes are placeholders only, not product photographs or artwork; prices, sizes and availability are intentionally unspecified. Each design has a prefilled WhatsApp enquiry.
-- Each article has a stable `data-merch-spot` slug. To publish actual photos, upload owner-provided picture(s) under `assets/t-shirts/`, replace that card's `.tee-placeholder` and `.merch-photo-note` with one `<img src="assets/t-shirts/<slug>-front.webp" alt="...description..." loading="lazy" decoding="async">` inside `.merch-media`. For front/back shots, add `merch-media-pair` to the media container and include two images. Match file names to the actual uploaded files.
+The bilingual section `#t-shirts` lists El Boom, Padre Ramos, Mechapa, Aposentillo, Jiquilillo and La Isla. El Boom and Padre Ramos display actual model photos; Mechapa displays the women's cropped front/back design. Click any image to view the complete original. The other designs have neutral placeholder silhouettes only. Prices, sizes and availability remain unconfirmed; each design has a prefilled WhatsApp enquiry.
+- Each article has a stable `data-merch-spot` slug in `content/home-template.html.txt`. Upload owner-provided pictures under `assets/t-shirts/` and follow an existing photographed card's markup: wrap the image in a `merch-photo-link` linking to its exact source, set intrinsic dimensions, provide `data-alt-en` and `data-alt-es`, and use `merch-model` for a model photo or `merch-design` for a full design mockup. Update the bilingual style caption, then regenerate and validate with `python scripts/build_catalog.py` and `python scripts/check_catalog.py`.
 - Duplicate a card with a unique slug to add further beaches. Confirm the product details and photo/print rights before listing prices or stock. Keep all visible copy in both `data-en` and `data-es`.
 
 

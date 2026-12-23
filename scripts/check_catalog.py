@@ -41,4 +41,25 @@ for lang in ['', 'es/']:
  assert len(d.xpath('//article[@class="board" and @data-size="long"]'))==sum(b['category']=='long' for b in boards)
  assert len(d.xpath('//article[@class="board" and @data-size="mid"]'))==sum(b['category']=='mid' for b in boards)
  assert len(d.xpath('//article[@class="board" and @data-size="compact"]'))==sum(b['category']=='compact' for b in boards)
+ merch=d.xpath('//article[@class="merch-card"]')
+ slugs=[e.get('data-merch-spot') for e in merch]
+ assert len(slugs)==len(set(slugs))
+ assert {'el-boom','padre-ramos','mechapa','aposentillo','jiquilillo','la-isla'}<=set(slugs)
+ expected={'el-boom':'el-boom-model.webp','padre-ramos':'padre-ramos-model.webp','mechapa':'mechapa-womens-front-back.webp'}
+ for e in merch:
+  slug=e.get('data-merch-spot')
+  assert len(e.xpath('.//a[contains(@href,"wa.me/")]'))==1
+  a=e.xpath('.//a[@class="merch-photo-link"]')
+  if a or slug in expected:
+   assert a
+   for link in a:
+    assert link.get('target')=='_blank'
+    images=link.xpath('./img')
+    assert len(images)==1 and images[0].get('src')==link.get('href')
+    assert images[0].get('alt') and images[0].get('loading')=='lazy'
+   if slug in expected: assert any(link.get('href').endswith('/'+expected[slug]) for link in a)
+   assert not e.xpath('.//*[@class="tee-placeholder"]')
+  else:
+   assert len(e.xpath('.//*[@class="tee-placeholder"]'))==1
+   assert not e.xpath('.//img')
 print('PASS:',len(paths),'HTML pages ('+str(len(canonical))+' canonical), all local assets/routes, metadata, reciprocal alternate URLs, sitemap, category counts.')

@@ -98,7 +98,7 @@ def get_doc(current,lang,altpath,home=False):
     for e in d.xpath('//header//img|//footer//img'):
         e.set('src',rel(current,e.get('src')))
     for e in d.xpath('//head/link[@rel="stylesheet"]'):
-        e.set('href',rel(current,'style.css')+'?v=brand-3')
+        e.set('href',rel(current,'style.css')+('?v=merch-4' if home else '?v=brand-3'))
     for e in d.xpath('//script[@src]'):
         e.set('src',rel(current,'app.js')+'?v=catalog-2')
     if not home:
@@ -127,6 +127,11 @@ for lang in ('en','es'):
     # Homepage links to original asset paths and language-specific detail routes.
     for e in d.xpath('//main//img[@src]'):
         e.set('src',rel(cur,e.get('src')))
+        if e.get('data-alt-'+lang) is not None:
+            e.set('alt',e.get('data-alt-'+lang))
+            del e.attrib['data-alt-en'];del e.attrib['data-alt-es']
+    for e in d.xpath('//main//a[@class="merch-photo-link"]'):
+        e.set('href',rel(cur,e.get('href')))
     closing=d.xpath('//section[@class="closing"]')[0]
     copy=etree.Element('div',attrib={'class':'closing-copy'})
     for child in list(closing):
@@ -153,7 +158,7 @@ for lang in ('en','es'):
     frame=d.xpath('//*[@id="surf-hour-forecast"]')[0];frame.set('src',frame.get('src').replace('lang=en','lang='+lang));frame.set('title',tr(lang,'El Boom surf forecast — Surf Hour','Pronóstico de surf de El Boom — Surf Hour'))
     d.xpath('//*[@id="explore"]')[0].append(markup(f'<div class="community-teaser"><div><h3>{tr(lang,"Community & useful links","Comunidad y enlaces útiles")}</h3><p>{tr(lang,"Explore surf resources and connect with people on the coast.","Explora recursos de surf y conecta con la comunidad de la costa.")}</p></div><a class="button outline" href="{rel(cur,"community/")}">{tr(lang,"Explore links","Explorar enlaces")} →</a></div>'))
     title=tr(lang,"Bodhi’s Boards & Horses | Surfboard Rentals & Horse Tours in Aposentillo, Nicaragua","Bodhi’s Boards & Horses | Alquiler de tablas de surf y cabalgatas en Aposentillo, Nicaragua")
-    desc=tr(lang,"Rent surfboards from a 21-board quiver and explore horseback riding in Aposentillo and Aserradores, Nicaragua. View board photos, El Boom surf forecasts and local travel tips.","Alquila tablas de surf de un quiver de 21 tablas y explora cabalgatas en Aposentillo y Aserradores, Nicaragua. Fotos, pronóstico de El Boom y guía local.").replace('21',str(len(boards)))
+    desc=tr(lang,"Rent from a 21-board quiver, explore horse tours and shop beach T-shirt designs in Aposentillo and Aserradores, Nicaragua. El Boom surf forecast and local guide.","Alquila una de 21 tablas, explora cabalgatas y diseños de poleras de playa en Aposentillo y Aserradores, Nicaragua. Pronóstico de El Boom y guía local.").replace('21',str(len(boards)))
     business={"@context":"https://schema.org","@type":"LocalBusiness","name":BRAND,"url":ORIGIN+"/","image":canonical("assets/bodhi-original.png"),"description":desc,"areaServed":{"@type":"Place","name":"Aposentillo and Aserradores, Chinandega, Nicaragua"}}
     add_head(d,cur,lang,title,desc,'assets/original-wave.jpg',alternate,business);write(d,cur);paths.append(cur)
     for idx,b in enumerate(boards):

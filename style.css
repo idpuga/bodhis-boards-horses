@@ -15,7 +15,7 @@
 
 .forecast-widget{min-width:0;width:100%}.forecast-direct{display:inline-block;margin-top:12px}
 
-/* Bodhi's beach T-shirt collection — placeholders until owner-supplied photography arrives. */
+/* Bodhi's beach T-shirt collection — owner-supplied photos and pending designs. */
 .merch-section{background:var(--sand);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .merch-inner{padding-top:76px;padding-bottom:76px}
 .merch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -25,6 +25,13 @@
 .tee-placeholder::after{content:"";position:absolute;left:38%;top:5%;width:24%;height:11%;border:2px solid #c4c0b5;border-radius:0 0 50% 50%}
 .merch-photo-note{position:absolute;left:8px;right:8px;bottom:12px;text-align:center;color:var(--ink);font-size:.82rem;font-weight:700}
 .merch-media img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+.merch-photo-link{position:absolute;inset:0;display:block;background:#f4f4f4;overflow:hidden}
+.merch-photo-link:focus-visible{outline-offset:-4px;z-index:1}
+.merch-model img{object-fit:cover;object-position:center 51%}
+.merch-photo-link img{transition:opacity .2s ease}
+.merch-photo-link:hover img{opacity:.91}
+.merch-view{position:absolute;bottom:8px;right:8px;padding:5px 9px;border-radius:3px;background:var(--white);color:var(--ink);font-size:.72rem;font-weight:700;box-shadow:0 1px 6px #102c2e33}
+.merch-style{color:var(--muted);font-size:.82rem;line-height:1.45}
 .merch-media.merch-media-pair{display:grid;grid-template-columns:1fr 1fr;gap:4px}
 .merch-media.merch-media-pair img{position:static;min-width:0}
 .merch-info{padding:18px;display:flex;flex:1;flex-direction:column;gap:9px}
@@ -34,6 +41,7 @@
 @media(max-width:1200px){.nav-book{display:none}nav{gap:16px}}
 @media(max-width:900px){.merch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.menu{display:block;margin-left:auto}nav{display:none;position:absolute;top:100%;left:0;right:0;padding:22px 6%;background:var(--ink);flex-direction:column;align-items:flex-start}nav.open{display:flex}}
 @media(max-width:720px){.merch-inner{padding-top:50px;padding-bottom:50px}.merch-grid{gap:12px}.merch-info{padding:12px}.merch-photo-note{font-size:.72rem;bottom:8px}.merch-info .text-link{font-size:.85rem}}
+@media(max-width:480px){.merch-grid{grid-template-columns:1fr}.merch-media{aspect-ratio:4/3}}
 
 
 /* Catalogue and tour detail pages */
