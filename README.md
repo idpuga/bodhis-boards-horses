@@ -43,3 +43,9 @@ The illustrative embed route above was the proposed contract before the real wid
 - https://lasdunassurfresort.com/
 - https://www.tripadvisor.com/Hotels-g1869873-Aposentillo_Chinandega_Department-Hotels.html
 - https://developers.google.com/search/docs/appearance/structured-data/local-business
+
+
+## T-shirt collection
+The bilingual section `#t-shirts` lists El Boom, Aposentillo, Jiquilillo, Mechapa, Padre Ramos and La Isla. Neutral shirt silhouettes are placeholders only, not product photographs or artwork; prices, sizes and availability are intentionally unspecified. Each design has a prefilled WhatsApp enquiry.
+- Each article has a stable `data-merch-spot` slug. To publish actual photos, upload owner-provided picture(s) under `assets/t-shirts/`, replace that card's `.tee-placeholder` and `.merch-photo-note` with one `<img src="assets/t-shirts/<slug>-front.webp" alt="...description..." loading="lazy" decoding="async">` inside `.merch-media`. For front/back shots, add `merch-media-pair` to the media container and include two images. Match file names to the actual uploaded files.
+- Duplicate a card with a unique slug to add further beaches. Confirm the product details and photo/print rights before listing prices or stock. Keep all visible copy in both `data-en` and `data-es`.
