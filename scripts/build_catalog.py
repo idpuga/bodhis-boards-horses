@@ -16,6 +16,7 @@ BRAND = "Bodhi’s Boards & Horses"
 boards = json.loads((ROOT/'content/boards.json').read_text())
 tour = json.loads((ROOT/'content/tour.json').read_text())
 source = (ROOT/'content/home-template.html.txt').read_text()
+CONTACT_URL = html.document_fromstring(source).xpath('//section[@class="closing"]//a[contains(@href, "wa.me/")]/@href')[0]
 p = argparse.ArgumentParser()
 p.add_argument('--production', action='store_true', help='Use only after custom domain, contact and launch approval are verified.')
 args = p.parse_args()
@@ -52,10 +53,13 @@ def card(b,idx,current,lang):
     href=esc(rel(current,board_path(lang,b)))
     title=esc(b['name']);size=esc(b['size'])
     return f'<article class="board" data-size="{esc(b["category"])}" data-index="{idx}"><a class="board-photo" href="{href}" aria-label="{esc(tr(lang,"View ","Ver ")+board_title(b))}">{img(b["photos"][0],current,lang)}</a><div class="board-info"><h3><a href="{href}">{title}</a></h3><span class="size">{size}</span><a class="text-link" href="{href}">{tr(lang,"Board details","Detalles de la tabla")} →</a></div></article>'
+def contact_emblem(current,lang):
+    label=tr(lang,'Chat with Bodhi on WhatsApp','Escribe a Bodhi por WhatsApp')
+    return markup(f'<a class="contact-emblem" href="{esc(CONTACT_URL)}" target="_blank" rel="noopener noreferrer"><img src="{rel(current,"assets/bodhi-illustrated.webp")}" width="1340" height="1174" alt="Bodhi’s Boards &amp; Horses" loading="lazy" decoding="async"><span>{esc(label)} ↗</span></a>')
 def add_head(doc,current,lang,title,description,image,altpath=None,schema=None):
     head=doc.find('head')
     for node in list(head):
-        if node.tag=='title' or (node.tag=='meta' and (node.get('name') in ['description','robots','twitter:card'] or (node.get('property') or '').startswith('og:'))) or (node.tag=='link' and node.get('rel') in ['canonical','alternate']):head.remove(node)
+        if node.tag=='title' or (node.tag=='meta' and (node.get('name') in ['description','robots','twitter:card'] or (node.get('property') or '').startswith('og:'))) or (node.tag=='link' and node.get('rel') in ['canonical','alternate','icon','apple-touch-icon']):head.remove(node)
     def el(tag,**kw):head.append(etree.Element(tag,**kw))
     node=etree.SubElement(head,'title');node.text=title
     el('meta',name='description',content=description)
@@ -66,7 +70,9 @@ def add_head(doc,current,lang,title,description,image,altpath=None,schema=None):
         for code,path in [('en',en),('es',es),('x-default',en)]:el('link',rel='alternate',hreflang=code,href=canonical(path))
     for key,val in {'type':'website','site_name':BRAND,'title':title,'description':description,'url':canonical(current),'image':canonical(image),'locale':'en_US' if lang=='en' else 'es_NI'}.items():el('meta',property='og:'+key,content=val)
     el('meta',name='twitter:card',content='summary_large_image')
-    el('link',rel='icon',href=rel(current,'assets/bodhi-original.png'),type='image/png')
+    el('link',rel='icon',href=rel(current,'assets/bodhi-favicon.ico'),type='image/x-icon',sizes='any')
+    el('link',rel='icon',href=rel(current,'assets/bodhi-favicon-32.png'),type='image/png',sizes='32x32')
+    el('link',rel='apple-touch-icon',href=rel(current,'assets/bodhi-apple-touch.png'),sizes='180x180')
     if schema:
         node=etree.SubElement(head,'script',type='application/ld+json');node.text=json.dumps(schema,ensure_ascii=False).replace('</','<\\/')
 def get_doc(current,lang,altpath,home=False):
@@ -92,9 +98,12 @@ def get_doc(current,lang,altpath,home=False):
     for e in d.xpath('//header//img|//footer//img'):
         e.set('src',rel(current,e.get('src')))
     for e in d.xpath('//head/link[@rel="stylesheet"]'):
-        e.set('href',rel(current,'style.css')+'?v=catalog-2')
+        e.set('href',rel(current,'style.css')+'?v=brand-3')
     for e in d.xpath('//script[@src]'):
         e.set('src',rel(current,'app.js')+'?v=catalog-2')
+    if not home:
+        old_mark=d.xpath('//footer//div[@class="foot-brand"]/img')[0]
+        replace(old_mark,contact_emblem(current,lang))
     return d
 def write(d,path):
     f=ROOT/path/'index.html';f.parent.mkdir(parents=True,exist_ok=True)
@@ -118,6 +127,11 @@ for lang in ('en','es'):
     # Homepage links to original asset paths and language-specific detail routes.
     for e in d.xpath('//main//img[@src]'):
         e.set('src',rel(cur,e.get('src')))
+    closing=d.xpath('//section[@class="closing"]')[0]
+    copy=etree.Element('div',attrib={'class':'closing-copy'})
+    for child in list(closing):
+        closing.remove(child);copy.append(child)
+    closing.append(contact_emblem(cur,lang));closing.append(copy)
     grid=d.xpath('//*[@id="board-grid"]')[0]
     for x in list(grid):grid.remove(x)
     for idx,b in enumerate(boards):grid.append(markup(card(b,idx,cur,lang)))

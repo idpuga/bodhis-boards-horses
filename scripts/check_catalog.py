@@ -4,16 +4,22 @@ from urllib.parse import urlsplit, unquote
 import json
 root=Path(__file__).resolve().parents[1]
 boards=json.loads((root/'content/boards.json').read_text())
+contact_url=html.parse(str(root/'content/home-template.html.txt')).xpath('//section[@class="closing"]//a[contains(@href,"wa.me/")]/@href')[0]
 paths=[root/'index.html',*sorted(root.glob('boards/*/index.html')),root/'es/index.html',*sorted(root.glob('es/boards/*/index.html')),root/'horseback-riding/index.html',root/'es/horseback-riding/index.html',root/'community/index.html',root/'community/editor.html']
 assert len(paths)==2*len(boards)+6
 canonical={}; titles=set()
 for f in paths:
  d=html.parse(str(f)); assert len(d.xpath('//h1'))==1, f
+ assert len(d.xpath('//link[@rel="icon"]'))==2, f
+ assert len(d.xpath('//link[@rel="apple-touch-icon"]'))==1, f
  assert len(d.xpath('//meta[@name="robots"]/@content'))==1,f
  t=d.xpath('//title/text()')[0];assert t not in titles,(f,t);titles.add(t)
  if 'editor.html' not in str(f):
   can=d.xpath('//link[@rel="canonical"]/@href');assert len(can)==1,f
   canonical[can[0]]=d
+  marks=d.xpath('//a[@class="contact-emblem"]')
+  assert len(marks)==1 and marks[0].get('href')==contact_url,f
+  assert marks[0].xpath('./img[contains(@src,"bodhi-illustrated.webp")]'),f
  for e in d.xpath('//*[@href or @src]'):
   value=e.get('src') or e.get('href')
   if not value or value.startswith('#') or urlsplit(value).scheme or value.startswith('//'):continue

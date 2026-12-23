@@ -88,3 +88,16 @@
 nav.breadcrumbs{position:static;display:flex;flex-direction:row;background:transparent;padding:0;gap:10px;color:var(--muted);align-items:center}
 nav.breadcrumbs a:hover{color:var(--deep)}
 @media(max-width:720px){nav.breadcrumbs{position:static;display:flex;flex-direction:row;flex-wrap:wrap;padding:0}}
+
+/* Illustrated mark: a readable, keyboard-accessible WhatsApp contact link. */
+.contact-emblem{display:inline-flex;flex-direction:column;align-items:center;gap:9px;max-width:100%;width:fit-content;color:inherit;font-weight:700;font-size:.86rem;text-align:center;text-decoration:none;line-height:1.35}
+.contact-emblem img{width:clamp(138px,16vw,200px);height:auto;display:block;margin:0;background:white;border:1px solid rgba(255,255,255,.3);border-radius:12px;transition:transform .18s ease,box-shadow .18s ease}
+.contact-emblem:hover img,.contact-emblem:focus-visible img{transform:translateY(-3px);box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.contact-emblem:hover span,.contact-emblem:focus-visible span{text-decoration:underline;text-underline-offset:3px}
+.closing{justify-content:flex-start;gap:clamp(25px,5vw,76px)}
+.closing-copy{flex:1;min-width:0}
+.closing-copy .actions{margin-top:20px}
+footer .contact-emblem{display:inline-flex;margin-bottom:12px}
+footer .contact-emblem img{width:156px;margin-bottom:0}
+@media(max-width:720px){.closing{align-items:center;text-align:center;gap:24px}.closing-copy{width:100%}.closing-copy .actions{justify-content:center}.closing .contact-emblem img{width:156px}footer .contact-emblem img{width:145px}}
+@media(prefers-reduced-motion:reduce){.contact-emblem img{transition:none}.contact-emblem:hover img,.contact-emblem:focus-visible img{transform:none}}
