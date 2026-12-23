@@ -8,6 +8,29 @@
     "en": "Discover the northern Pacific coast of Nicaragua from horseback. Bodhi’s horse tours offer a different way to enjoy the area around Aposentillo and Aserradores. Ask Bodhi about the route, timing and rider experience before booking.",
     "es": "Descubre la costa norte del Pacífico de Nicaragua a caballo. Las cabalgatas de Bodhi ofrecen una forma diferente de disfrutar los alrededores de Aposentillo y Aserradores. Consulta ruta, horario y experiencia de los jinetes antes de reservar."
   },
+  "guest_galleries": [
+    {
+      "url": "https://www.tripadvisor.co.uk/ShowUserReviews-g15062435-d34595096-r1088577638-Bodhi_s_Boards_and_Horse_Tours-Aserradores_Chinandega_Department.html",
+      "label": {
+        "en": "Tripadvisor — Horse Surfing! Perfect sunset",
+        "es": "Tripadvisor — Cabalgata al atardecer"
+      }
+    },
+    {
+      "url": "https://www.tripadvisor.co.uk/ShowUserReviews-g15062435-d34595096-r1081130808-Bodhi_s_Boards_and_Horse_Tours-Aserradores_Chinandega_Department.html",
+      "label": {
+        "en": "Tripadvisor — Ride of My Life",
+        "es": "Tripadvisor — Una cabalgata inolvidable"
+      }
+    },
+    {
+      "url": "https://www.google.com/maps/search/?api=1&query=Bodhi%27s%20Boards%20and%20Horse%20Tours%2C%20Aserradores%2C%20Chinandega%2C%20Nicaragua",
+      "label": {
+        "en": "Google Maps — photos and reviews",
+        "es": "Google Maps — fotos y reseñas"
+      }
+    }
+  ],
   "photos": [
     {
       "src": "assets/horse-tour-beach-group.jpg",

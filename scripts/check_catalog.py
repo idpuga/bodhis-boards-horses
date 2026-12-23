@@ -4,6 +4,7 @@ from urllib.parse import urlsplit, unquote
 import json
 root=Path(__file__).resolve().parents[1]
 boards=json.loads((root/'content/boards.json').read_text())
+tour=json.loads((root/'content/tour.json').read_text())
 contact_url=html.parse(str(root/'content/home-template.html.txt')).xpath('//section[@class="closing"]//a[contains(@href,"wa.me/")]/@href')[0]
 paths=[root/'index.html',*sorted(root.glob('boards/*/index.html')),root/'es/index.html',*sorted(root.glob('es/boards/*/index.html')),root/'horseback-riding/index.html',root/'es/horseback-riding/index.html',root/'community/index.html',root/'community/editor.html']
 assert len(paths)==2*len(boards)+6
@@ -36,6 +37,11 @@ for url,d in canonical.items():
  sitemap=etree.parse(str(root/'sitemap.xml'))
 assert set(sitemap.xpath('//*[local-name()="loc"]/text()'))==set(canonical)
 for lang in ['', 'es/']:
+ tour_page=html.parse(str(root/lang/'horseback-riding/index.html'))
+ assert len(tour_page.xpath('//div[@class="detail-photos"]//img'))==len(tour['photos'])
+ guest_links=tour_page.xpath('//*[@id="guest-photos"]//a')
+ assert [a.get('href') for a in guest_links]==[g['url'] for g in tour['guest_galleries']]
+ assert all(a.get('target')=='_blank' and 'noopener' in a.get('rel','').split() for a in guest_links)
  d=html.parse(str(root/lang/'index.html'))
  assert len(d.xpath('//article[@class="board"]'))==len(boards)
  assert len(d.xpath('//article[@class="board" and @data-size="long"]'))==sum(b['category']=='long' for b in boards)
