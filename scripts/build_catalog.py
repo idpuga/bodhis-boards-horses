@@ -15,6 +15,7 @@ ORIGIN = "https://www.bodhisboards.com"
 BRAND = "Bodhi’s Boards & Horses"
 boards = json.loads((ROOT/'content/boards.json').read_text())
 tour = json.loads((ROOT/'content/tour.json').read_text())
+places = json.loads((ROOT/'content/local-guide.json').read_text())
 source = (ROOT/'content/home-template.html.txt').read_text()
 CONTACT_URL = html.document_fromstring(source).xpath('//section[@class="closing"]//a[contains(@href, "wa.me/")]/@href')[0]
 p = argparse.ArgumentParser()
@@ -53,6 +54,21 @@ def card(b,idx,current,lang):
     href=esc(rel(current,board_path(lang,b)))
     title=esc(b['name']);size=esc(b['size'])
     return f'<article class="board" data-size="{esc(b["category"])}" data-index="{idx}"><a class="board-photo" href="{href}" aria-label="{esc(tr(lang,"View ","Ver ")+board_title(b))}">{img(b["photos"][0],current,lang)}</a><div class="board-info"><h3><a href="{href}">{title}</a></h3><span class="size">{size}</span><a class="text-link" href="{href}">{tr(lang,"Board details","Detalles de la tabla")} →</a></div></article>'
+def place_name(place,lang):
+    return place.get('name_es',place['name']) if lang=='es' else place['name']
+def place_card(place,lang):
+    category=place['category']
+    label={'stay':tr(lang,'Stay','Alojamiento'),'eat':tr(lang,'Eat','Comer'),'explore':tr(lang,'Explore','Explorar')}[category]
+    name=esc(place_name(place,lang))
+    maps=f'<a class="text-link" href="{esc(place["map"])}" target="_blank" rel="noopener noreferrer" aria-label="{esc(tr(lang,"Google Maps: ","Google Maps: ")+place_name(place,lang))}">Google Maps</a>'
+    website=f' · <a class="text-link" href="{esc(place["website"])}" target="_blank" rel="noopener noreferrer" aria-label="{esc(tr(lang,"Website: ","Sitio web: ")+place_name(place,lang))}">{tr(lang,"Website","Sitio web")}</a>' if place.get('website') else ''
+    return f'<article class="place" data-category="{esc(category)}" data-place="{esc(place["slug"])}"><div class="place-icon {esc(category)}" aria-hidden="true">{esc(place["initials"])}</div><div><p class="eyebrow">{esc(label)}</p><h3>{name}</h3><p>{esc(place["description"][lang])}</p>{maps}{website}</div></article>'
+def community_place(place):
+    name=esc(place['name'])
+    if place.get('name_es') and place['name_es']!=place['name']:
+        name+=' / '+esc(place['name_es'])
+    website=f' · <a href="{esc(place["website"])}" target="_blank" rel="noopener noreferrer" aria-label="{esc("Website / Sitio web: "+place["name"])}">Website / Sitio web</a>' if place.get('website') else ''
+    return f'<li data-guide-place="{esc(place["slug"])}"><a href="{esc(place["map"])}" target="_blank" rel="noopener noreferrer">{name}</a>{website} — {esc(place["description"]["en"])} / <span lang="es">{esc(place["description"]["es"])}</span></li>'
 def contact_emblem(current,lang):
     label=tr(lang,'Chat with Bodhi on WhatsApp','Escribe a Bodhi por WhatsApp')
     return markup(f'<a class="contact-emblem" href="{esc(CONTACT_URL)}" target="_blank" rel="noopener noreferrer"><img src="{rel(current,"assets/bodhi-illustrated.webp")}" width="1340" height="1174" alt="Bodhi’s Boards &amp; Horses" loading="lazy" decoding="async"><span>{esc(label)} ↗</span></a>')
@@ -160,7 +176,11 @@ for lang in ('en','es'):
     wrapper=markup('<div class="horse-actions"></div>');btn.addprevious(wrapper)
     wrapper.append(markup(f'<a class="button outline" href="{rel(cur,route(lang,"horseback-riding/"))}">{tr(lang,"Explore horse tours","Explorar cabalgatas")} →</a>'));wrapper.append(btn)
     frame=d.xpath('//*[@id="surf-hour-forecast"]')[0];frame.set('src',frame.get('src').replace('lang=en','lang='+lang));frame.set('title',tr(lang,'El Boom surf forecast — Surf Hour','Pronóstico de surf de El Boom — Surf Hour'))
-    d.xpath('//*[@id="explore"]')[0].append(markup(f'<div class="community-teaser"><div><h3>{tr(lang,"Community & useful links","Comunidad y enlaces útiles")}</h3><p>{tr(lang,"Explore surf resources and connect with people on the coast.","Explora recursos de surf y conecta con la comunidad de la costa.")}</p></div><a class="button outline" href="{rel(cur,"community/")}">{tr(lang,"Explore links","Explorar enlaces")} →</a></div>'))
+    explore=d.xpath('//*[@id="explore"]')[0]
+    place_grid=explore.xpath('.//div[@class="places"]')[0]
+    for child in list(place_grid):place_grid.remove(child)
+    for place in places:place_grid.append(markup(place_card(place,lang)))
+    explore.append(markup(f'<div class="community-teaser"><div><h3>{tr(lang,"Community & useful links","Comunidad y enlaces útiles")}</h3><p>{tr(lang,"Explore surf resources and connect with people on the coast.","Explora recursos de surf y conecta con la comunidad de la costa.")}</p></div><a class="button outline" href="{rel(cur,"community/")}">{tr(lang,"Explore links","Explorar enlaces")} →</a></div>'))
     title=tr(lang,"Bodhi’s Boards & Horses | Surfboard Rentals & Horse Tours in Aposentillo, Nicaragua","Bodhi’s Boards & Horses | Alquiler de tablas de surf y cabalgatas en Aposentillo, Nicaragua")
     desc=tr(lang,"Rent from a 21-board quiver, explore horse tours and shop beach T-shirt designs in Aposentillo and Aserradores, Nicaragua. El Boom surf forecast and local guide.","Alquila una de 21 tablas, explora cabalgatas y diseños de poleras de playa en Aposentillo y Aserradores, Nicaragua. Pronóstico de El Boom y guía local.").replace('21',str(len(boards)))
     business={"@context":"https://schema.org","@type":"LocalBusiness","name":BRAND,"url":ORIGIN+"/","image":canonical("assets/bodhi-original.png"),"description":desc,"areaServed":{"@type":"Place","name":"Aposentillo and Aserradores, Chinandega, Nicaragua"}}
@@ -185,7 +205,7 @@ for lang in ('en','es'):
     main.append(markup(f'''<section class="section detail-section">{crumbs(cur,lang,"horses",name)}<div class="detail-grid tour-detail">{gallery(tour["photos"],cur,lang)}<div class="detail-copy"><p class="eyebrow redtext">{tr(lang,"HORSE TOURS · NORTHERN NICARAGUA","CABALGATAS · NORTE DE NICARAGUA")}</p><h1>{esc(name)}</h1><p class="lead">{esc(desc)}</p><h2>{tr(lang,"Plan your ride","Planifica tu cabalgata")}</h2><p>{tr(lang,"Tell Bodhi when you're visiting and ask about:","Cuéntale a Bodhi cuándo nos visitas y consulta:")}</p><ul>{''.join('<li>'+esc(x)+'</li>' for x in asks)}</ul><a class="button red" target="_blank" rel="noopener noreferrer" href="{esc(action)}">{tr(lang,"Plan a horse tour","Planifica una cabalgata")}</a><p class="detail-note">{tr(lang,"Routes, pricing, riding requirements and availability are confirmed directly with Bodhi.","Confirma rutas, precios, requisitos y disponibilidad directamente con Bodhi.")}</p>{guest_galleries(lang)}<a class="detail-more" href="{rel(cur,route(lang)+"#explore")}">{tr(lang,"Explore the local guide","Explora la guía local")} →</a></div></div></section>'''))
     title=tr(lang,"Horseback Riding & Beach Horse Tours in Aposentillo | Bodhi’s Boards & Horses","Cabalgatas y paseos a caballo en Aposentillo | Bodhi’s Boards & Horses")
     add_head(d,cur,lang,title,desc,tour['photos'][0]['src'],alt,service_schema(cur,lang,name,desc,tour['photos'],'horses'));write(d,cur);paths.append(cur)
-# Community is hand-editable and intentionally not overwritten by the builder.
+# Community keeps manual suggestions intact; only the marked guide block is generated.
 community=ROOT/'community/index.html'
 if not community.exists():
     cur='community/';d=get_doc(cur,'en','',False);main=d.xpath('//main')[0];main.clear();main.set('id','main')
@@ -195,12 +215,20 @@ if not community.exists():
     main.append(markup('''<section class="section detail-section"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Home / Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Community / Comunidad</span></nav><p class="eyebrow redtext">APOSENTILLO · ASERRADORES</p><h1>Community & useful links</h1><p class="lead">Discover helpful surf and travel resources. Connect with the people who make the north coast special.</p><p class="lead" lang="es">Descubre recursos útiles de surf y turismo y conecta con la comunidad de la costa norte.</p><h2>Links of interest / Enlaces útiles</h2><ul class="community-list" id="community-links">
 <!-- ADD NEW LINKS BELOW: duplicate an li; see README or community/editor.html -->
 <li><a href="https://www.surf-hour.com/" target="_blank" rel="noopener noreferrer">Surf Hour</a> — Surf forecasts and wave conditions / Pronóstico y condiciones de olas.</li>
-<li><a href="https://lasdunassurfresort.com/" target="_blank" rel="noopener noreferrer">Las Dunas Surf Resort</a> — Accommodation in Aposentillo / Alojamiento en Aposentillo.</li>
+<!-- BEGIN LOCAL GUIDE LINKS -->
+<!-- END LOCAL GUIDE LINKS -->
 <!-- END COMMUNITY LINKS -->
 </ul><p class="detail-note">These are useful resources, not necessarily formal partners. / Son recursos útiles, no necesariamente colaboradores comerciales.</p><div class="community-teaser"><div><h3>Let’s collaborate / Colaboremos</h3><p>Have a local resource to share? Get in touch with Bodhi. / ¿Tienes un recurso local para compartir? Contacta a Bodhi.</p></div><a class="button red" href="https://wa.me/17074998715?text=Hi%20Bodhi%21%20I%27d%20like%20to%20suggest%20a%20community%20link." target="_blank" rel="noopener noreferrer">Suggest a link / Sugerir enlace</a></div><p><a class="detail-more" href="../#explore">← Local guide / Guía local</a></p></section>'''))
     add_head(d,cur,'en','Community & Useful Surf Links in Aposentillo | Bodhi’s Boards & Horses','Surf forecasts, local resources and community collaborations around Aposentillo and Aserradores, Nicaragua.','assets/original-wave.jpg');write(d,cur)
-else:
-    txt=community.read_text();txt=re.sub(r'(<meta name="robots" content=")[^"]+',r'\g<1>'+robots,txt);community.write_text(txt)
+txt=community.read_text()
+txt=re.sub(r'(<meta name="robots" content=")[^"]+',r'\g<1>'+robots,txt)
+start='<!-- BEGIN LOCAL GUIDE LINKS -->'
+end='<!-- END LOCAL GUIDE LINKS -->'
+assert txt.count(start)==txt.count(end)==1, 'Missing or duplicated community guide block markers'
+begin=txt.index(start)+len(start);finish=txt.index(end)
+assert begin<=finish
+txt=txt[:begin]+'\n'+'\n'.join(community_place(place) for place in places)+'\n'+txt[finish:]
+community.write_text(txt)
 paths.append('community/')
 xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{esc(canonical(x))}</loc></url>\n' for x in paths)+'</urlset>\n'
 (ROOT/'sitemap.xml').write_text(xml)

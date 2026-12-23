@@ -1,0 +1,139 @@
+[
+  {
+    "slug": "las-dunas",
+    "category": "stay",
+    "initials": "LD",
+    "name": "Las Dunas Surf Resort",
+    "description": {
+      "en": "Lodging, restaurant and wellness in Aposentillo.",
+      "es": "Alojamiento, restaurante y bienestar en Aposentillo."
+    },
+    "map": "https://www.google.com/maps/search/?api=1&query=Las%20Dunas%20Surf%20Resort%2C%20Aposentillo%2C%20Nicaragua",
+    "website": "https://lasdunassurfresort.com/"
+  },
+  {
+    "slug": "chancletas",
+    "category": "stay",
+    "initials": "CB",
+    "name": "Chancletas Beach Resort",
+    "description": {
+      "en": "Surf-oriented accommodation in Aserradores.",
+      "es": "Alojamiento orientado al surf en Aserradores."
+    },
+    "map": "https://www.google.com/maps/search/?api=1&query=Chancletas%20Beach%20Resort%2C%20Aserradores%2C%20Chinandega%2C%20Nicaragua"
+  },
+  {
+    "slug": "badaboom",
+    "category": "stay",
+    "initials": "BB",
+    "name": "Badaboom Hostal & Surf",
+    "description": {
+      "en": "Surf-friendly accommodation close to El Boom.",
+      "es": "Alojamiento surfista cerca de El Boom."
+    },
+    "map": "https://www.google.com/maps/search/?api=1&query=Badaboom%20Hostal%20%26%20Surf%2C%20Aserradores%2C%20Nicaragua&query_place_id=ChIJrz7MK8qPcI8RLlffTyeQgv4"
+  },
+  {
+    "slug": "rancho-de-pedro",
+    "category": "stay",
+    "initials": "RP",
+    "name": "Rancho de Pedro",
+    "description": {
+      "en": "Local hostel near El Boom with accommodation and a restaurant.",
+      "es": "Hostal local cerca de El Boom con alojamiento y restaurante."
+    },
+    "map": "https://www.google.com/maps/search/?api=1&query=Rancho%20de%20Pedro%2C%20Aposentillo%2C%20Nicaragua&query_place_id=ChIJF7UirtWPcI8RFe5gvY1-W4Q"
+  },
+  {
+    "slug": "mellow-resort",
+    "category": "stay",
+    "initials": "MR",
+    "name": "Mellow Resort",
+    "description": {
+      "en": "Coastal resort near Aposentillo with a pool and accommodation.",
+      "es": "Resort costero cerca de Aposentillo con piscina y alojamiento."
+    },
+    "map": "https://www.google.com/maps/search/?api=1&query=Mellow%20Resort%2C%20Chinandega%2C%20Nicaragua&query_place_id=ChIJPZKFQ4CPcI8RdF378hMdVoU",
+    "website": "https://mellowresort.com/"
+  },
+  {
+    "slug": "el-marabu",
+    "category": "stay",
+    "initials": "EM",
+    "name": "El Marabu Chill’n Surf",
+    "description": {
+      "en": "Beachside accommodation in the Aposentillo area.",
+      "es": "Alojamiento junto a la playa en la zona de Aposentillo."
+    },
+    "map": "https://www.google.com/maps/search/?api=1&query=El%20Marabu%20Chill%27n%20Surf%2C%20Aposentillo%2C%20Nicaragua&query_place_id=ChIJG7DeC9ePcI8RNkAhny9WwwQ",
+    "website": "https://elmarabusurfhouse.my.canva.site/"
+  },
+  {
+    "slug": "rancho-al-sueno",
+    "category": "eat",
+    "initials": "RS",
+    "name": "Rancho Al Sueño",
+    "description": {
+      "en": "Local seafood restaurant near Aposentillo.",
+      "es": "Restaurante local de mariscos cerca de Aposentillo."
+    },
+    "map": "https://www.google.com/maps/search/?api=1&query=Restaurante%20Rancho%20Al%20Sue%C3%B1o%20Aposentillo%2C%20Chinandega%2C%20Nicaragua&query_place_id=ChIJmzBJqMWPcI8RXCWnq6ceAK4"
+  },
+  {
+    "slug": "tapas-and-surf",
+    "category": "eat",
+    "initials": "TS",
+    "name": "Tapas & Surf",
+    "description": {
+      "en": "Beachfront restaurant and lodging at Playa Nahualapa.",
+      "es": "Restaurante y alojamiento frente al mar en Playa Nahualapa."
+    },
+    "map": "https://www.google.com/maps/search/?api=1&query=Tapas%20and%20Surf%2C%20Playa%20Nahualapa%2C%20Nicaragua"
+  },
+  {
+    "slug": "vista-hermosa",
+    "category": "eat",
+    "initials": "VH",
+    "name": "Vista Hermosa Aposentillo",
+    "description": {
+      "en": "Nicaraguan restaurant with coastal views and seafood.",
+      "es": "Restaurante nicaragüense con vistas a la costa y mariscos."
+    },
+    "map": "https://www.google.com/maps/search/?api=1&query=Vista%20Hermosa%20Aposentillo%2C%20Nicaragua"
+  },
+  {
+    "slug": "playa-nahualapa",
+    "category": "explore",
+    "initials": "PN",
+    "name": "Playa Nahualapa",
+    "description": {
+      "en": "Another beach to explore on the northern Pacific coast.",
+      "es": "Otra playa para explorar en el Pacífico norte."
+    },
+    "map": "https://www.google.com/maps/search/?api=1&query=Playa%20Nahualapa%2C%20Aserradores%2C%20Chinandega%2C%20Nicaragua"
+  },
+  {
+    "slug": "padre-ramos-reserve",
+    "category": "explore",
+    "initials": "PR",
+    "name": "Padre Ramos Nature Reserve",
+    "name_es": "Reserva Natural Padre Ramos",
+    "description": {
+      "en": "Explore the estuary and mangroves of this coastal nature reserve.",
+      "es": "Explora el estero y los manglares de esta reserva natural costera."
+    },
+    "map": "https://www.google.com/maps/search/?api=1&query=Reserva%20Natural%20Estero%20Padre%20Ramos%2C%20Chinandega%2C%20Nicaragua"
+  },
+  {
+    "slug": "memanta",
+    "category": "explore",
+    "initials": "ME",
+    "name": "MEMANTA",
+    "description": {
+      "en": "Environmental conservation organization in the Mechapa / Playa Venecia area.",
+      "es": "Organización de conservación ambiental en la zona de Mechapa / Playa Venecia."
+    },
+    "map": "https://www.google.com/maps/search/?api=1&query=MEMANTA%2C%20Playa%20Venecia%2C%20Mechapa%2C%20Nicaragua",
+    "website": "https://memanta.org/"
+  }
+]

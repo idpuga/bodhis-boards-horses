@@ -5,6 +5,7 @@ import json
 root=Path(__file__).resolve().parents[1]
 boards=json.loads((root/'content/boards.json').read_text())
 tour=json.loads((root/'content/tour.json').read_text())
+places=json.loads((root/'content/local-guide.json').read_text())
 contact_url=html.parse(str(root/'content/home-template.html.txt')).xpath('//section[@class="closing"]//a[contains(@href,"wa.me/")]/@href')[0]
 paths=[root/'index.html',*sorted(root.glob('boards/*/index.html')),root/'es/index.html',*sorted(root.glob('es/boards/*/index.html')),root/'horseback-riding/index.html',root/'es/horseback-riding/index.html',root/'community/index.html',root/'community/editor.html']
 assert len(paths)==2*len(boards)+6
@@ -43,6 +44,16 @@ for lang in ['', 'es/']:
  assert [a.get('href') for a in guest_links]==[g['url'] for g in tour['guest_galleries']]
  assert all(a.get('target')=='_blank' and 'noopener' in a.get('rel','').split() for a in guest_links)
  d=html.parse(str(root/lang/'index.html'))
+ language='es' if lang else 'en'
+ guide=d.xpath('//article[@class="place"]')
+ assert [e.get('data-place') for e in guide]==[p['slug'] for p in places]
+ for e,p in zip(guide,places):
+  assert e.get('data-category')==p['category']
+  assert e.xpath('.//h3/text()')==[p.get('name_es',p['name']) if lang else p['name']]
+  assert p['description'][language] in e.text_content()
+  assert e.xpath('.//a/@href')==[p['map']]+([p['website']] if p.get('website') else [])
+  assert all(a.get('target')=='_blank' and 'noopener' in a.get('rel','').split() for a in e.xpath('.//a'))
+ assert all(name not in ' '.join(e.text_content() for e in guide) for name in ['ThunderBomb','Marina Puesta del Sol'])
  assert len(d.xpath('//article[@class="board"]'))==len(boards)
  assert len(d.xpath('//article[@class="board" and @data-size="long"]'))==sum(b['category']=='long' for b in boards)
  assert len(d.xpath('//article[@class="board" and @data-size="mid"]'))==sum(b['category']=='mid' for b in boards)
@@ -68,4 +79,17 @@ for lang in ['', 'es/']:
   else:
    assert len(e.xpath('.//*[@class="tee-placeholder"]'))==1
    assert not e.xpath('.//img')
-print('PASS:',len(paths),'HTML pages ('+str(len(canonical))+' canonical), all local assets/routes, metadata, reciprocal alternate URLs, sitemap, category counts.')
+assert len({p['slug'] for p in places})==len(places)
+assert all(p['category'] in {'stay','eat','explore'} for p in places)
+community=root/'community/index.html'
+community_text=community.read_text()
+assert community_text.index('<!-- BEGIN LOCAL GUIDE LINKS -->')<community_text.index('<!-- END LOCAL GUIDE LINKS -->')<community_text.index('<!-- END COMMUNITY LINKS -->')
+d=html.parse(str(community))
+links=d.xpath('//li[@data-guide-place]')
+assert [e.get('data-guide-place') for e in links]==[p['slug'] for p in places]
+for e,p in zip(links,places):
+ assert e.xpath('.//a/@href')==[p['map']]+([p['website']] if p.get('website') else [])
+ assert all(desc in e.text_content() for desc in p['description'].values())
+assert d.xpath('//*[@id="community-links"]//a[@href="https://www.surf-hour.com/"]')
+assert all(name not in d.xpath('//*[@id="community-links"]')[0].text_content() for name in ['ThunderBomb','Marina Puesta del Sol'])
+print('PASS:',len(paths),'HTML pages ('+str(len(canonical))+' canonical), all local assets/routes, metadata, reciprocal alternate URLs, sitemap, category counts, synchronized bilingual local guide and community links.')
