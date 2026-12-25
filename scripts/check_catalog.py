@@ -1,14 +1,25 @@
 from pathlib import Path
 from lxml import html,etree
-from urllib.parse import urlsplit, unquote
+from urllib.parse import urlsplit, unquote, urljoin
+import argparse
 import json
 root=Path(__file__).resolve().parents[1]
 boards=json.loads((root/'content/boards.json').read_text())
 tour=json.loads((root/'content/tour.json').read_text())
 places=json.loads((root/'content/local-guide.json').read_text())
+config=json.loads((root/'content/site-config.json').read_text())
+parser=argparse.ArgumentParser();parser.add_argument('--preview',action='store_true');args=parser.parse_args()
+production=config['indexing']=='production' and not args.preview
+origin=config['origin']
+if production:
+ assert config['contact_confirmed']
+ assert (root/'CNAME').read_text().strip()==urlsplit(origin).hostname
+robots_txt=(root/'robots.txt').read_text()
+assert 'Disallow: /\n' not in robots_txt
+if production:assert f'Sitemap: {origin}/sitemap.xml' in robots_txt
 contact_url=html.parse(str(root/'content/home-template.html.txt')).xpath('//section[@class="closing"]//a[contains(@href,"wa.me/")]/@href')[0]
-paths=[root/'index.html',*sorted(root.glob('boards/*/index.html')),root/'es/index.html',*sorted(root.glob('es/boards/*/index.html')),root/'horseback-riding/index.html',root/'es/horseback-riding/index.html',root/'community/index.html',root/'community/editor.html']
-assert len(paths)==2*len(boards)+6
+paths=[root/'index.html',*sorted(root.glob('boards/*/index.html')),root/'es/index.html',*sorted(root.glob('es/boards/*/index.html')),root/'horseback-riding/index.html',root/'es/horseback-riding/index.html',root/'community/index.html',root/'community/editor.html',*[(root/lang/section/'index.html') for lang in ('','es') for section in ('surfboard-rentals','aposentillo-guide')]]
+assert len(paths)==2*len(boards)+10
 canonical={}; titles=set()
 for f in paths:
  d=html.parse(str(f)); assert len(d.xpath('//h1'))==1, f
@@ -18,10 +29,23 @@ for f in paths:
  t=d.xpath('//title/text()')[0];assert t not in titles,(f,t);titles.add(t)
  if 'editor.html' not in str(f):
   can=d.xpath('//link[@rel="canonical"]/@href');assert len(can)==1,f
+  assert can[0]==origin+'/'+str(f.relative_to(root)).removesuffix('index.html'),(f,can)
+  assert can[0] not in canonical
+  assert d.xpath('//meta[@name="robots"]/@content')==['index,follow,max-image-preview:large' if production else 'noindex,nofollow'],f
+  assert len(d.xpath('//meta[@name="description"]/@content'))==1,f
+  assert d.xpath('//meta[@property="og:url"]/@content')==can,f
+  assert all(e.get('alt') for e in d.xpath('//img')),f
+  assert all(urlsplit(a.get('href')).path=='/'+config['whatsapp'].lstrip('+') for a in d.xpath('//a[contains(@href,"https://wa.me/")]')),f
   canonical[can[0]]=d
   marks=d.xpath('//a[@class="contact-emblem"]')
   assert len(marks)==1 and marks[0].get('href')==contact_url,f
   assert marks[0].xpath('./img[contains(@src,"bodhi-illustrated.webp")]'),f
+  graph=json.loads(d.xpath('//script[@type="application/ld+json"]')[0].text)['@graph']
+  organization=[x for x in graph if x.get('@id')==origin+'/#business']
+  assert len(organization)==1 and organization[0]['telephone']==config['whatsapp'],f
+  for node in graph:
+   if node.get('@type')=='Service':assert node['provider']=={'@id':origin+'/#business'}
+ else:assert 'noindex' in d.xpath('//meta[@name="robots"]/@content')[0]
  for e in d.xpath('//*[@href or @src]'):
   value=e.get('src') or e.get('href')
   if not value or value.startswith('#') or urlsplit(value).scheme or value.startswith('//'):continue
@@ -30,7 +54,8 @@ for f in paths:
   target=(f.parent / path).resolve()
   if target.is_dir():target=target/'index.html'
   assert target.is_file(),(f,value,target)
- for e in d.xpath('//script[@type="application/ld+json"]'): json.loads(e.text)
+ for e in d.xpath('//script[@type="application/ld+json"]'):json.loads(e.text)
+assert 'noindex' in html.parse(str(root/'brand.html')).xpath('//meta[@name="robots"]/@content')[0]
 for url,d in canonical.items():
  for a in d.xpath('//link[@rel="alternate"]'):
   assert a.get('href') in canonical,(url,a.get('href'))
@@ -44,6 +69,15 @@ for lang in ['', 'es/']:
  assert [a.get('href') for a in guest_links]==[g['url'] for g in tour['guest_galleries']]
  assert all(a.get('target')=='_blank' and 'noopener' in a.get('rel','').split() for a in guest_links)
  d=html.parse(str(root/lang/'index.html'))
+ hub=html.parse(str(root/lang/'surfboard-rentals/index.html'))
+ local=html.parse(str(root/lang/'aposentillo-guide/index.html'))
+ assert len(hub.xpath('//article[@class="board"]'))==len(boards)
+ hub_url=origin+'/'+lang+'surfboard-rentals/'
+ hub_links={urljoin(hub_url,a) for a in hub.xpath('//article[@class="board"]//h3/a/@href')}
+ assert hub_links=={origin+'/'+lang+'boards/'+b['slug']+'/' for b in boards}
+ assert [e.get('data-place') for e in local.xpath('//article[@class="place"]')]==[p['slug'] for p in places]
+ for p in ('surfboard-rentals/','aposentillo-guide/','horseback-riding/'):
+  assert any(urljoin(origin+'/'+lang,a)==origin+'/'+lang+p for a in d.xpath('//header//a/@href'))
  language='es' if lang else 'en'
  guide=d.xpath('//article[@class="place"]')
  assert [e.get('data-place') for e in guide]==[p['slug'] for p in places]
@@ -92,4 +126,14 @@ for e,p in zip(links,places):
  assert all(desc in e.text_content() for desc in p['description'].values())
 assert d.xpath('//*[@id="community-links"]//a[@href="https://www.surf-hour.com/"]')
 assert all(name not in d.xpath('//*[@id="community-links"]')[0].text_content() for name in ['ThunderBomb','Marina Puesta del Sol'])
-print('PASS:',len(paths),'HTML pages ('+str(len(canonical))+' canonical), all local assets/routes, metadata, reciprocal alternate URLs, sitemap, category counts, synchronized bilingual local guide and community links.')
+# Ensure all indexable routes are reachable from the homepage through standard HTML links.
+todo=[origin+'/'];seen=set()
+while todo:
+ url=todo.pop()
+ if url in seen:continue
+ seen.add(url)
+ for href in canonical[url].xpath('//a/@href'):
+  dest=urljoin(url,href).split('#')[0]
+  if dest in canonical and dest not in seen:todo.append(dest)
+assert seen==set(canonical),set(canonical)-seen
+print('PASS:',len(paths),'HTML pages ('+str(len(canonical))+' canonical), all local assets/routes, metadata, reciprocal alternate URLs, sitemap, category counts, synchronized bilingual local guide and community links, indexability and crawlable routes.')
